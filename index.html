@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sr-Latn"><head><meta charset="utf-8">
+<title>Obilazak stana</title>
+<meta name="description" content="Virtuelna tura kroz stan: šetnja u 360°, svetla, zavese i roletne.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Obilazak stana">
+<meta property="og:description" content="Virtuelna tura kroz stan. Klikni i prošetaj.">
+<meta property="og:image" content="https://stevanmilojevic-dev.github.io/Stan/pano/odozgo.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b2522;--blue:#3f5f78}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#fff;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer;outline:0}
+#view.in{cursor:grab}#view.in:active{cursor:grabbing}
+#view:focus-visible{box-shadow:inset 0 0 0 3px var(--blue)}
+#info{position:fixed;left:0;right:0;top:0;padding:20px 16px;text-align:center;pointer-events:none}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;font-weight:600;margin:0}
+#info p{margin:6px 0 0}
+.in~#info h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.in~#info p{display:inline-block;margin:0;background:#fffffff0;border-radius:10px;padding:6px 14px}
+nav{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none}
+nav>*{pointer-events:auto}
+#kuca{flex-basis:100%;display:flex;justify-content:center;gap:8px;pointer-events:none}#kuca[hidden]{display:none}
+#kuca button{pointer-events:auto}#kuca button:hover:enabled{background:#ebe5de}#kuca button:disabled{color:#8b827b;cursor:default}
+.row{display:flex;gap:8px;max-width:100%}
+#rooms,#top,#kuca button{background:#fffffff5;border-radius:14px;box-shadow:0 1px 8px #2b252226}
+#rooms{display:flex;gap:4px;padding:4px;overflow-x:auto;scrollbar-width:none}
+#rooms::-webkit-scrollbar{display:none}
+button{flex:none;font:inherit;color:inherit;border:0;background:none;min-height:44px;padding:0 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+#rooms button:hover{background:#ebe5de}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#rooms button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(max-width:480px){#kuca{gap:6px}#kuca button{padding:0 10px;font-size:15px}}
+#top{padding:0 16px;min-height:52px}#top[hidden]{display:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:#fff;text-align:center;transition:opacity .4s;padding:24px}
+#load.off{opacity:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/"}}</script>
+</head><body>
+<canvas id="view" tabindex="0" aria-label="Virtuelna tura. Strelica gore ide napred, levo i desno okreću pogled."></canvas>
+<div id="info"><h1>Obilazak stana</h1><p id="room" aria-live="polite">Klikni na mesto u stanu gde želiš da uđeš</p></div>
+<nav><div id="kuca" role="group" aria-label="Svetla, zavese i roletne" hidden><button id="svetla">Ugasi svetla</button><button id="zavese">Navuci zavese</button><button id="roletne">Spusti roletne</button></div><div class="row"><div id="rooms"></div><button id="top" hidden>Odozgo</button></div></nav>
+<div id="load"><p id="msg">Učitavam stan…</p></div>
+<script>addEventListener('error',()=>{const l=document.getElementById('load');if(!l.classList.contains('off'))document.getElementById('msg').textContent='Tura nije mogla da se učita. Osveži stranicu ili probaj drugi pregledač.'},true)</script>
+<script type="module" src="tura.js"></script>
+</body></html>
